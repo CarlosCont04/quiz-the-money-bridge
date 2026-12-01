@@ -1,6 +1,6 @@
 # Configurar EmailJS para The Money Bridge
 
-Cada envío del formulario remite el registro (nombre, correo, fecha y aceptación), las doce respuestas y el resultado a **deyanira.mariscalc@outlook.com**, desde **info@themoneybridge.com.mx**. PHP genera el HTML con la plantilla existente; EmailJS entrega el mensaje mediante el servicio conectado. No se utiliza SQL, PHPMailer ni Composer.
+Cada envío del formulario remite el registro (nombre, correo, teléfono con LADA, fecha y aceptación), las doce respuestas y el resultado a **deyanira.mariscalc@outlook.com**, desde **info@themoneybridge.com.mx**. PHP genera el HTML con la plantilla existente; EmailJS entrega el mensaje mediante el servicio conectado. No se utiliza SQL, PHPMailer ni Composer.
 
 ## 1. Autorizar la cuenta remitente
 

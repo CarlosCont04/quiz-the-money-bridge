@@ -1,6 +1,6 @@
 # Quiz The Money Bridge
 
-Quiz independiente en español de Deyanira Mariscal, CEO de The Money Bridge: doce preguntas, registro de nombre y correo, y resultado financiero en un diálogo accesible. Cada participación se envía con la plantilla HTML original a **deyanira.mariscalc@outlook.com**, mediante **EmailJS**, desde el servicio autorizado para **info@themoneybridge.com.mx**.
+Quiz independiente en español de Deyanira Mariscal, CEO de The Money Bridge: doce preguntas, registro de nombre, correo y teléfono mexicano con LADA, y resultado financiero en un diálogo accesible. Cada participación se envía con la plantilla HTML original a **deyanira.mariscalc@outlook.com**, mediante **EmailJS**, desde el servicio autorizado para **info@themoneybridge.com.mx**.
 
 La aplicación usa Astro y TypeScript para la página estática y PHP para validar, calcular el semáforo y enviar el correo. **No utiliza SQL, PHPMailer, Composer ni una cola de correo**. Los datos de una base anterior no se eliminan ni se migran.
 
@@ -61,7 +61,7 @@ El paquete completo está en **`artifacts/hosting-FECHA/quiz-hosting.zip`** y su
 
 ## Correo y plantilla HTML
 
-`backend/email/template.php` conserva las tablas, colores, tipografía de respaldo y diseño responsive del correo anterior. `backend/email/report.php` incorpora el nombre, correo, fecha en Ciudad de México, aceptación, UUID, resultado y las doce preguntas con sus respuestas y puntos; todos los valores se escapan para HTML. `backend/email/mailer.php` envía mediante la URL HTTPS fija de EmailJS.
+`backend/email/template.php` conserva las tablas, colores, tipografía de respaldo y diseño responsive del correo anterior. `backend/email/report.php` incorpora el nombre, correo, teléfono con LADA, fecha en Ciudad de México, aceptación, UUID, resultado y las doce preguntas con sus respuestas y puntos; todos los valores se escapan para HTML. `backend/email/mailer.php` envía mediante la URL HTTPS fija de EmailJS.
 
 La plantilla del panel EmailJS debe tener destinataria fija **deyanira.mariscalc@outlook.com**, remitente autorizado **info@themoneybridge.com.mx**, asunto `{{subject}}`, Reply-To `{{reply_to}}` y contenido **`{{{html_content}}}`**. Conservar el logotipo subiendo `backend/email/assets/logo.png` como adjunto estático `logo.png`. Como alternativa sin adjuntos, configurar `email_logo_url` con una URL HTTPS; el paquete incluye `/quiz/email-assets/logo.png`. Los pasos y las referencias oficiales están en [docs/emailjs.md](docs/emailjs.md).
 
