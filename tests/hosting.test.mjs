@@ -125,7 +125,7 @@ test('un registro válido alcanza la configuración privada sin simular un enví
   const cookie = identity.headers.get('set-cookie');
   const response = await fetch(`${base}/quiz/api/submit.php`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken, Cookie: cookie.split(';')[0] },
-    body: JSON.stringify({ requestId: randomUUID(), name: 'Participante de instalación', email: 'quiz-test-hosting@example.invalid', consent: true, website: '',
+    body: JSON.stringify({ requestId: randomUUID(), name: 'Participante de instalación', email: 'quiz-test-hosting@example.invalid', lada: '55', phone: '01020304', consent: true, website: '',
       answers: Array.from({ length: 12 }, (_, i) => ({ questionId: i + 1, answer: 'B' })) }),
   });
   assert.equal(response.status, 503);

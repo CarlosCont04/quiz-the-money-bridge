@@ -20,6 +20,14 @@ function validateSubmission(array $input): array
     if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new InvalidArgumentException('Escribe un correo electrónico válido.');
     }
+    $lada = $input['lada'] ?? null;
+    $phone = $input['phone'] ?? null;
+    if (!is_string($lada) || !preg_match('/\A[0-9]{2,3}\z/', $lada)) {
+        throw new InvalidArgumentException('Escribe una LADA de 2 o 3 dígitos.');
+    }
+    if (!is_string($phone) || strlen($lada . $phone) !== 10 || !preg_match('/\A[0-9]+\z/', $phone)) {
+        throw new InvalidArgumentException('Escribe un teléfono que sume 10 dígitos con la LADA, sin espacios ni guiones.');
+    }
     if (($input['consent'] ?? null) !== true) {
         throw new InvalidArgumentException('Necesitamos tu aceptación del uso de datos para registrar el quiz.');
     }
@@ -42,7 +50,7 @@ function validateSubmission(array $input): array
         $answers[$answer['questionId']] = $answer['answer'];
     }
     ksort($answers);
-    return ['name' => $name, 'email' => $email, 'answers' => $answers, 'requestId' => strtolower($input['requestId']), 'consent' => true];
+    return ['name' => $name, 'email' => $email, 'lada' => $lada, 'phone' => $phone, 'answers' => $answers, 'requestId' => strtolower($input['requestId']), 'consent' => true];
 }
 
 function calculateResult(array $answers): array

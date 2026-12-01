@@ -42,9 +42,19 @@ for (const [answer, score, key, title, color, nextStep] of [
     await page.getByLabel('Nombre completo').fill('Prueba automatizada');
     await page.getByLabel('Correo electrónico', { exact: true }).fill(`quiz-test-${randomUUID()}@example.invalid`);
     await page.locator('[name="consent"]').check();
+    const lada = key === 'green' ? '442' : '55';
+    const phone = key === 'green' ? '0102030' : '01020304';
+    await page.getByLabel('LADA', { exact: true }).fill(lada);
+    if (key === 'green') {
+      await page.getByLabel('Teléfono', { exact: true }).fill('01020304');
+      await page.getByRole('button', { name: 'Ver mi resultado', exact: true }).click();
+      await expect(page.locator('#form-status')).toHaveText('La LADA y el teléfono deben sumar 10 dígitos.');
+    }
+    await page.getByLabel('Teléfono', { exact: true }).fill(phone);
     const requestPromise = page.waitForRequest((request) => request.url().endsWith('/api/submit.php'));
     await page.getByRole('button', { name: 'Ver mi resultado', exact: true }).click();
     const request = await requestPromise;
+    expect(request.postDataJSON()).toMatchObject({ lada, phone });
     expect(request.postDataJSON().answers).toHaveLength(12);
     await expect(page.getByRole('dialog', { name: title })).toBeVisible();
     await expect(page.locator('#result-score')).toHaveText(String(score));
@@ -92,7 +102,7 @@ for (const [answer, score, key, title, color, nextStep] of [
 
 test('API enforces CSRF, validation, trusted scoring and idempotency', async ({ request }) => {
   const id = randomUUID();
-  const payload = { requestId: id, name: 'Prueba automatizada', email: `quiz-test-${id}@example.invalid`, consent: true, score: 24, result: 'green', answers: Array.from({ length: 12 }, (_, i) => ({ questionId: i + 1, answer: 'A' })) };
+  const payload = { requestId: id, name: 'Prueba automatizada', email: `quiz-test-${id}@example.invalid`, lada: '55', phone: '01020304', consent: true, score: 24, result: 'green', answers: Array.from({ length: 12 }, (_, i) => ({ questionId: i + 1, answer: 'A' })) };
   expect((await request.get('api/submit.php')).status()).toBe(405);
   expect((await request.post('api/submit.php', { data: payload })).status()).toBe(403);
   const session = await (await request.get('api/session.php')).json();
@@ -117,6 +127,8 @@ test('network failure preserves answers and allows retry', async ({ page }) => {
   }
   await page.getByLabel('Nombre completo').fill('Prueba automatizada');
   await page.getByLabel('Correo electrónico', { exact: true }).fill('quiz-test-network@example.invalid');
+  await page.getByLabel('LADA', { exact: true }).fill('55');
+  await page.getByLabel('Teléfono', { exact: true }).fill('01020304');
   await page.locator('[name="consent"]').check();
   await page.route('**/api/submit.php', (route) => route.abort());
   await page.getByRole('button', { name: 'Ver mi resultado', exact: true }).click();
@@ -139,6 +151,8 @@ test('provider rejection preserves registration and never announces success', as
   }
   await page.getByLabel('Nombre completo').fill('Prueba automatizada');
   await page.getByLabel('Correo electrónico', { exact: true }).fill('quiz-test-provider@example.invalid');
+  await page.getByLabel('LADA', { exact: true }).fill('55');
+  await page.getByLabel('Teléfono', { exact: true }).fill('01020304');
   await page.locator('[name="consent"]').check();
   await page.route('**/api/submit.php', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'No pudimos confirmar el envío. Tus respuestas siguen aquí.' }) }));
   await page.getByRole('button', { name: 'Ver mi resultado', exact: true }).click();

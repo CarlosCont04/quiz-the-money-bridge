@@ -25,13 +25,14 @@ function quizEmailReport(array $submission, array $result, string $createdAt, bo
     }
     $report = [
         'name' => $submission['name'], 'email' => $submission['email'], 'requestId' => $submission['requestId'],
+        'phoneWithLada' => $submission['lada'] . ' ' . $submission['phone'],
         'date' => $date->format('d/m/Y · H:i') . ' (Ciudad de México)',
         'result' => $result, 'rows' => $rows, 'isTest' => $isTest,
         'logoSrc' => $logoUrl !== '' ? $logoUrl : 'cid:logo.png',
     ];
     $subject = ($isTest ? '[PRUEBA] ' : '') . 'Nuevo quiz financiero | ' . $result['color'] . ' · ' . $result['score'] . '/24';
     $text = "THE MONEY BRIDGE\n" . ($isTest ? "NOTIFICACIÓN DE PRUEBA\n" : '') . "Nuevo quiz financiero\n\n";
-    $text .= "Nombre: {$report['name']}\nCorreo: {$report['email']}\nRegistro: {$report['date']}\nReferencia: {$report['requestId']}\nAceptación del uso de datos: registrada\n\n";
+    $text .= "Nombre: {$report['name']}\nCorreo: {$report['email']}\nTeléfono con LADA: {$report['phoneWithLada']}\nRegistro: {$report['date']}\nReferencia: {$report['requestId']}\nAceptación del uso de datos: registrada\n\n";
     $text .= "SEMÁFORO {$result['color']} · {$result['score']}/24 puntos\n{$result['title']}\n{$result['description']}\n\nLAS 12 RESPUESTAS\n";
     foreach ($rows as $row) {
         $text .= "\n{$row['number']}. {$row['question']}\n" . ($row['context'] !== '' ? $row['context'] . "\n" : '') . "{$row['letter']}) {$row['answer']}\nPuntos: {$row['points']}/2\n";

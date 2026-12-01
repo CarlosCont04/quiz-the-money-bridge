@@ -26,7 +26,7 @@ async function session() {
   return { token: (await response.json()).csrfToken, cookie: cookie.split(';')[0] };
 }
 const payload = answer => ({
-  requestId: randomUUID(), name: 'PRUEBA José & María', email: 'quiz-test@example.invalid', consent: true, website: '',
+  requestId: randomUUID(), name: 'PRUEBA José & María', email: 'quiz-test@example.invalid', lada: '55', phone: '01020304', consent: true, website: '',
   answers: Array.from({ length: 12 }, (_, i) => ({ questionId: i + 1, answer })),
 });
 const submit = (identity, body, headers = {}) => fetch(`${base}submit.php`, {
@@ -74,6 +74,8 @@ test('envía registro, doce respuestas y tres resultados, ignorando destinatario
     assert.equal(params.reply_to, input.email);
     assert.equal(params.request_id, input.requestId);
     assert.match(params.html_content, /José &amp; María/);
+    assert.match(params.html_content, /55 01020304/);
+    assert.match(params.text_content, /Teléfono con LADA: 55 01020304/);
     for (const question of quiz.questions) {
       assert.ok(params.html_content.includes(question.title));
       assert.ok(params.html_content.includes(question.options[['A', 'B', 'C'].indexOf(answer)]));

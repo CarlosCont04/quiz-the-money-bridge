@@ -114,12 +114,20 @@ form.addEventListener('submit', async (event) => {
   if (!form.reportValidity()) return;
   const nameInput = element<HTMLInputElement>('#full-name');
   const emailInput = element<HTMLInputElement>('#email');
+  const lada = element<HTMLInputElement>('#lada').value;
+  const phoneInput = element<HTMLInputElement>('#phone');
+  const phone = phoneInput.value;
   if (nameInput.value.trim().length < 2) { setStatus('Escribe tu nombre con al menos dos caracteres.'); nameInput.focus(); return; }
+  if (lada.length + phone.length !== 10) {
+    setStatus('La LADA y el teléfono deben sumar 10 dígitos.');
+    phoneInput.focus();
+    return;
+  }
   submitting = true;
   next.disabled = back.disabled = true;
   form.setAttribute('aria-busy', 'true');
   setStatus('Enviando tus respuestas y preparando tu resultado…', true);
-  const values = { name: nameInput.value.trim(), email: emailInput.value.trim(), consent: element<HTMLInputElement>('[name="consent"]').checked, website: element<HTMLInputElement>('#website').value, answers: answers.map((answer, index) => ({ questionId: index + 1, answer })) };
+  const values = { name: nameInput.value.trim(), email: emailInput.value.trim(), lada, phone, consent: element<HTMLInputElement>('[name="consent"]').checked, website: element<HTMLInputElement>('#website').value, answers: answers.map((answer, index) => ({ questionId: index + 1, answer })) };
   const serialized = JSON.stringify(values);
   if (previousPayload && previousPayload !== serialized) requestId = crypto.randomUUID();
   previousPayload = serialized;

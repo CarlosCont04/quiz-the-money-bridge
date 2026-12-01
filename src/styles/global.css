@@ -132,6 +132,8 @@
   .quiz-bottom { border-top: 1px solid #e9edf3; display: flex; gap: 8px; justify-content: center; align-items: center; padding: 15px 0; color: var(--muted); font-size: 9px; }
   .quiz-bottom .small-dot { width: 4px; height: 4px; }
   .form-field { display: grid; gap: 7px; margin-bottom: 17px; }
+  .phone-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; }
+  .phone-fields .form-field { margin-bottom: 7px; }
   .form-field label { color: var(--navy); font-size: 12px; font-weight: 600; }
   .form-field input { width: 100%; min-height: 47px; padding: 10px 13px; border: 1px solid #cdd8e5; border-radius: 6px; color: var(--ink); background: #fff; font-size: 16px; }
   input::placeholder { color: #758297; font-size: 13px; }

@@ -36,6 +36,7 @@ body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table,td
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:23px;table-layout:fixed;">
 <tr><td class="detail-label" width="90" valign="top" style="width:90px;padding:7px 10px 7px 0;color:#5e6c80;">Nombre</td><td style="padding:7px 0;color:#19255b;font-weight:bold;word-wrap:break-word;overflow-wrap:anywhere;"><?= $e($report['name']) ?></td></tr>
 <tr><td class="detail-label" width="90" valign="top" style="width:90px;padding:7px 10px 7px 0;color:#5e6c80;">Correo</td><td style="padding:7px 0;word-wrap:break-word;overflow-wrap:anywhere;"><a href="mailto:<?= $e($report['email']) ?>" style="color:#3065af;text-decoration:underline;word-break:break-all;"><?= $e($report['email']) ?></a></td></tr>
+<tr><td class="detail-label" width="90" valign="top" style="width:90px;padding:7px 10px 7px 0;color:#5e6c80;">Teléfono</td><td style="padding:7px 0;color:#4b5d76;"><?= $e($report['phoneWithLada']) ?></td></tr>
 <tr><td class="detail-label" width="90" valign="top" style="width:90px;padding:7px 10px 7px 0;color:#5e6c80;">Fecha</td><td style="padding:7px 0;color:#4b5d76;"><?= $e($report['date']) ?></td></tr>
 </table>
 <p style="margin-top:14px;font-size:11px;line-height:18px;color:#5e6c80;">Aceptación del uso de datos: registrada al enviar el quiz.</p>

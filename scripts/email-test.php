@@ -5,7 +5,7 @@ require_once __DIR__ . '/../backend/email/mailer.php';
 
 $hex = bin2hex(random_bytes(16));
 $id = substr($hex, 0, 8) . '-' . substr($hex, 8, 4) . '-4' . substr($hex, 13, 3) . '-8' . substr($hex, 17, 3) . '-' . substr($hex, 20, 12);
-$submission = ['name' => 'Alex Rivera · Participación de prueba', 'email' => 'prospecto@example.invalid', 'requestId' => $id, 'answers' => array_fill(1, 12, 'B')];
+$submission = ['name' => 'Alex Rivera · Participación de prueba', 'email' => 'prospecto@example.invalid', 'lada' => '55', 'phone' => '01020304', 'requestId' => $id, 'answers' => array_fill(1, 12, 'B')];
 try {
     sendQuizEmail($submission, calculateResult($submission['answers']), gmdate('Y-m-d H:i:s'), true);
     echo "EmailJS aceptó la muestra para la destinataria configurada en la plantilla (Deyanira). Verifica recepción, remitente, logotipo y las 12 respuestas en Outlook.\n";

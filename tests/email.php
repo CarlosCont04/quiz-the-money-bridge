@@ -10,7 +10,7 @@ function mailCheck(bool $condition, string $message): void {
     $checks++;
     if (!$condition) throw new RuntimeException($message);
 }
-$sample = ['name' => 'José & María "Prueba"', 'email' => 'quiz-test@example.invalid', 'requestId' => '00000000-0000-4000-8000-000000000001'];
+$sample = ['name' => 'José & María "Prueba"', 'email' => 'quiz-test@example.invalid', 'lada' => '55', 'phone' => '01020304', 'requestId' => '00000000-0000-4000-8000-000000000001'];
 foreach (['A' => 'red', 'B' => 'yellow', 'C' => 'green'] as $letter => $key) {
     $submission = $sample + ['answers' => array_fill(1, 12, $letter)];
     $result = calculateResult($submission['answers']);
